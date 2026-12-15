@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clínica Dental Diente Feliz</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="auth-loading" id="authLoading" role="status" aria-live="polite">
+    <p id="authLoadingMessage">Verificando el acceso...</p>
+    <button class="cta" id="authRetry" type="button" hidden>Reintentar</button>
+  </div>
+  <div class="app-shell" id="appShell" data-view="home" hidden>
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M7.2 4.2c1.6-1 3.3-.6 4.8.1 1.5-.7 3.2-1.1 4.8-.1 2 1.2 2.3 3.9 1.3 6.2-.8 1.8-1.3 3.5-1.7 5.7-.3 1.8-.8 4-2.1 4-.9 0-1.1-1.5-1.4-3-.2-1.1-.5-2.2-.9-2.2s-.7 1.1-.9 2.2c-.3 1.5-.5 3-1.4 3-1.3 0-1.8-2.2-2.1-4-.4-2.2-.9-3.9-1.7-5.7-1-2.3-.7-5 1.3-6.2Z"/><path d="M9 10.5h.1m5.8 0h.1M9.5 13.2c1.4 1.2 3.6 1.2 5 0" style="stroke:currentColor;stroke-width:1.25;stroke-linecap:round"/><path d="M19.2 1.5v3m-1.5-1.5h3" style="stroke:#f2b632;stroke-width:1.5;stroke-linecap:round"/></svg>
+        </span>
+        <span>Diente Feliz</span>
+      </div>
+      <nav class="nav" aria-label="Navegación principal">
+        <button class="nav-item" data-view="home"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 11.5 12 4l8.5 7.5M6 10v10h12V10M9.5 20v-6h5v6"/></svg></span><span>Inicio</span></button>
+        <button class="nav-item" data-view="agenda">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17M8 13h3M8 16.5h5"/></svg></span>
+          <span>Agenda</span>
+        </button>
+        <button class="nav-item active" data-view="patients">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.5-3.2 2.3-4.8 5.5-4.8s5 1.6 5.5 4.8M16 7.2a3 3 0 0 1 0 5.8M16 15c2.4.3 3.8 1.6 4.5 4"/></svg></span>
+          <span>Pacientes</span>
+        </button>
+        <button class="nav-item" data-view="record">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5a1.5 1.5 0 0 1 1-1.5Z"/><path d="M14 3.8V8h4M9 12h6M9 15.5h6M9 19h3"/></svg></span>
+          <span>Ficha clínica</span>
+        </button>
+        <button class="nav-item" data-view="summary">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h3M8 16h8M15 11l1.5 1.5L19 10"/></svg></span>
+          <span>Resumen médico</span>
+        </button>
+        <button class="nav-item" data-view="payments">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M7 15h3"/></svg></span>
+          <span>Presupuestos y pagos</span>
+        </button>
+        <button class="nav-item" data-view="dashboard"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><span>Dashboard</span></button>
+        <button class="nav-item" data-view="reports"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7M3 20h18"/></svg></span><span>Reportes</span></button>
+        <button class="nav-item" data-view="users"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.5-3.2 2.3-5 5.5-5s5 1.8 5.5 5M17 6v6M14 9h6"/></svg></span><span>Usuarios</span></button>
+        <button class="nav-item" data-view="doctors"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3v4h6V3M7 5H5v15h14V5h-2M9 13h6M12 10v6"/></svg></span><span>Doctores y horarios</span></button>
+        <button class="nav-item" data-view="branches"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V7l8-4 8 4v13M8 20v-5h8v5M8 9h1M12 9h1M16 9h1M8 12h1M12 12h1M16 12h1"/></svg></span><span>Sucursales</span></button>
+        <button class="nav-item" data-view="boxes"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 9h17M9 9v11.5M15 9v11.5"/></svg></span><span>Box</span></button>
+        <button class="nav-item" data-view="inventory"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3.5 7.5 8.5-4 8.5 4v9l-8.5 4-8.5-4v-9Z"/><path d="m3.5 7.5 8.5 4 8.5-4M12 11.5v9"/></svg></span><span>Inventario clínico</span></button>
+        <button class="nav-item" data-view="agreements"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 12.5 11 16l5-7M5 20l4-12 3 4 3-4 4 12H5Z"/></svg></span><span>Convenios</span></button>
+        <button class="nav-item" data-view="fees"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5c-.8-.7-1.9-1-3.5-1-1.9 0-3.1.8-3.1 2.1 0 3.3 6.2 1.4 6.2 4.8 0 1.4-1.3 2.1-3.2 2.1-1.5 0-2.8-.4-3.7-1.2M12 5.5v13"/></svg></span><span>Aranceles</span></button>
+        <button class="nav-item" data-view="audit"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1-9 9M12 7v5l3 2"/><path d="M3 3v6h6"/></svg></span><span>Auditoría</span></button>
+      </nav>
+      <div class="nav-spacer"></div>
+      <button class="sidebar-footer" id="logoutBtn" type="button">Cerrar sesión</button>
+    </aside>
+
+    <main class="page">
+      <header class="topbar">
+        <div class="history-controls" aria-label="Navegación entre módulos">
+          <button class="btn-ghost back-button" id="backButton" type="button" aria-label="Volver al módulo anterior" title="Volver al módulo anterior" hidden>←</button>
+          <button class="btn-ghost back-button" id="forwardButton" type="button" aria-label="Avanzar al siguiente módulo" title="Avanzar al siguiente módulo" hidden>→</button>
+        </div>
+        <h1 id="viewTitle">Agenda</h1>
+        <div class="search-box topbar-search"><svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+          <input id="globalRut" type="text" placeholder="Buscar paciente por RUT" autocomplete="off" aria-label="Buscar paciente por RUT" />
+          <div class="search-results" id="globalResults" hidden></div>
+        </div>
+        <div class="user-chip"><span class="avatar" id="userAvatar">RC</span><div><strong id="userName">Recepción</strong><small id="userRole">Usuario</small></div></div>
+      </header>
+
+      <section class="record-card card" data-section="patients" aria-label="Pacientes">
+        <div class="header">Pacientes registrados</div>
+        <div class="body">
+          <div class="search-row">
+            <div class="search-box"><svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+              <input id="rutSearch" type="text" placeholder="Buscar por RUT (ej. 12.345.678-5)" autocomplete="off" aria-label="Buscar por RUT" />
+            </div>
+            <span class="result-count" id="patientCount"></span>
+            <button class="btn-ghost" id="exportPatients" type="button">Exportar fichas Excel</button>
+          </div>
+          <div class="pay-table-wrap">
+            <table class="pay-table">
+              <thead><tr><th>Paciente</th><th>RUT</th><th>Profesional</th><th>Alergia</th><th></th></tr></thead>
+              <tbody id="patientRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="schedule-card card" data-section="agenda" id="agenda-panel" aria-label="Agenda de citas">
+        <div class="schedule-header">
+          <div class="schedule-date" id="agendaDate">Cargando fecha...</div>
+          <div class="hdr-actions">
+            <select id="agendaBranchFilter" aria-label="Filtrar por sucursal"><option value="">Todas las sucursales</option></select>
+            <select id="agendaDoctorFilter" aria-label="Filtrar por profesional"><option value="">Todos los profesionales</option></select>
+            <span class="today-label" id="agendaTodayLabel">Hoy</span>
+            <button class="cta cta-inline" id="newApptBtn" type="button">+ Nueva cita</button>
+          </div>
+        </div>
+        <div class="week-strip" id="weekStrip" role="group" aria-label="Seleccionar día de agenda"></div>
+        <div class="agenda-grid">
+          <div class="time-column">
+            <div class="time-label">09:00</div>
+            <div class="time-label">10:00</div>
+            <div class="time-label">11:00</div>
+            <div class="time-label">12:00</div>
+            <div class="time-label">13:00</div>
+            <div class="time-label">14:00</div>
+            <div class="time-label">15:00</div>
+          </div>
+
+          <div class="day-grid" id="agendaGrid"></div>
+        </div>
+      </section>
+
+      <section class="record-card card record-list" data-section="record" aria-label="Listado de fichas clínicas">
+        <div class="header">Fichas clínicas · Todos los pacientes</div>
+        <div class="body">
+          <div class="search-row">
+            <div class="search-box"><svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input id="clinicalRutSearch" type="text" placeholder="Buscar ficha por RUT" aria-label="Buscar ficha clínica por RUT" /></div>
+            <span class="result-count" id="clinicalPatientCount"></span>
+          </div>
+          <div class="pay-table-wrap">
+            <table class="pay-table">
+              <thead><tr><th>Paciente</th><th>RUT</th><th>Contacto</th><th>Profesional</th><th>Alergias</th><th></th></tr></thead>
+              <tbody id="clinicalPatientRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="record-card card record-detail" data-section="record" id="patients-panel">
+        <div class="header">Ficha clínica y odontograma <div class="record-head-actions"><button class="btn-sm" id="backToPatients" type="button">← Volver a pacientes</button><button class="btn-sm primary" id="editPatient" type="button">Modificar ficha</button><button class="btn-sm danger-button" id="deletePatient" type="button">Eliminar ficha</button></div></div>
+        <div class="body">
+          <h2 class="record-title">Ficha clínica · <span id="recordName">Camila Rojas</span></h2>
+          <p class="record-meta" id="recordMeta">RUT 12.345.678-5 · Alergia: No registrada</p>
+
+          <div class="tabs" role="tablist" aria-label="Secciones del paciente">
+            <button class="tab-button active" data-tab="odontograma" role="tab" aria-selected="true">Odontograma</button>
+            <button class="tab-button" data-tab="antecedentes" role="tab" aria-selected="false">Antecedentes</button>
+            <button class="tab-button" data-tab="rayos" role="tab" aria-selected="false">Rayos X</button>
+            <button class="tab-button" data-tab="consentimientos" role="tab" aria-selected="false">Consentimientos</button>
+          </div>
+
+          <div class="tab-panels">
+            <div class="panel active" id="panel-odontograma">
+              <h3 class="panel-title">Odontograma interactivo</h3>
+              <div class="odontogram" id="odontogram"></div>
+              <div class="odo-legend" aria-label="Leyenda del odontograma">
+                <span><i style="background:#f6f1e6"></i>Sano</span>
+                <span><i style="background:#8ea4b0"></i>Obturado</span>
+                <span><i style="background:#c0453a"></i>Endodoncia</span>
+                <span><i style="background:#4a2a1a"></i>Caries</span>
+                <span><i style="background:#f2b632"></i>Observación</span>
+                <span><i style="background:transparent;border-style:dashed"></i>Ausente</span>
+              </div>
+              <div class="tooth-detail" id="toothDetail" aria-live="polite">
+                Selecciona un diente para ver su número FDI y estado.
+              </div>
+              <div class="tooth-options">
+                <label for="toothStateSelect">Estado del diente seleccionado</label>
+                <select id="toothStateSelect" disabled>
+                  <option value="healthy">Sano</option><option value="filled">Obturado</option><option value="root">Endodoncia</option><option value="cavity">Caries</option><option value="observation">En observación</option><option value="missing">Ausente</option>
+                </select>
+                <label for="toothProcedure">Opciones clínicas</label>
+                <select id="toothProcedure" disabled>
+                  <option value="">Selecciona un diente</option>
+                  <option>Evaluación clínica</option><option>Sellante / prevención</option><option>Restauración</option><option>Endodoncia</option><option>Exodoncia</option><option>Control postoperatorio</option>
+                  <option>Evaluación de tercer molar</option><option>Exodoncia de tercer molar</option><option>Control de pericoronaritis</option><option>Evaluación radiográfica de tercer molar</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="panel" id="panel-antecedentes">
+              <div class="section-toolbar">
+                <h3 class="panel-title">Antecedentes relevantes</h3>
+                <button class="btn-ghost" id="editAntecedents" type="button">Modificar antecedentes</button>
+              </div>
+              <div class="list" id="patientAntecedents"></div>
+            </div>
+
+            <div class="panel" id="panel-rayos">
+              <div class="section-toolbar">
+                <div>
+                  <h3 class="panel-title">Rayos X</h3>
+                  <p class="record-meta">Registra la fecha, tipo de estudio, zona y observaciones del examen.</p>
+                </div>
+              </div>
+              <form class="radiograph-form" id="radiographForm">
+                <div class="field"><label for="radiographType">Tipo de estudio</label>
+                  <select id="radiographType" required>
+                    <option value="">Selecciona el estudio</option>
+                    <option>Radiografía panorámica</option>
+                    <option>Radiografía periapical</option>
+                    <option>Radiografía bitewing</option>
+                    <option>Radiografía oclusal</option>
+                    <option>Tomografía CBCT</option>
+                    <option>Otro estudio</option>
+                  </select>
+                </div>
+                <div class="field"><label for="radiographDate">Fecha del estudio</label><input id="radiographDate" type="date" required></div>
+                <div class="field full"><label for="radiographArea">Zona o piezas dentales</label><input id="radiographArea" type="text" placeholder="Ej. piezas 14–16 o arcada completa" required></div>
+                <div class="field full"><label for="radiographNotes">Observaciones</label><textarea id="radiographNotes" rows="3" placeholder="Registra el informe o los hallazgos del estudio" required></textarea></div>
+                <div class="radiograph-actions"><button class="cta" id="saveRadiograph" type="submit">Guardar estudio</button><button class="btn-ghost" id="cancelRadiographForm" type="button" data-cancel-form="radiographForm">Cancelar</button><button class="btn-ghost" id="cancelRadiographEdit" type="button" data-cancel-form="radiographForm" hidden>Cancelar edición</button><span class="consent-note" id="radiographStatus" role="status">Los estudios guardados aparecerán en el historial de este paciente.</span></div>
+              </form>
+              <h4 class="radiograph-history-title">Estudios registrados</h4>
+              <div class="list" id="radiographHistory"></div>
+              <div class="form-error" id="radiographError" role="alert"></div>
+            </div>
+
+            <div class="panel" id="panel-consentimientos">
+              <h3 class="panel-title">Consentimientos</h3>
+              <div class="consent-box">
+                <p class="record-meta">Registra la autorización antes del procedimiento.</p>
+                <label for="consentProcedure">Procedimiento autorizado</label>
+                <select id="consentProcedure"><option value="">Selecciona procedimiento</option><option>Evaluación de tercer molar</option><option>Exodoncia de tercer molar</option><option>Endodoncia</option><option>Restauración dental</option><option>Extracción dental</option><option>Tratamiento periodontal</option><option>Otro procedimiento dental</option></select>
+                <section class="consent-information" id="consentProcedureInfo" aria-live="polite" aria-atomic="true" hidden>
+                  <h4 id="consentProcedureInfoTitle"></h4>
+                  <p id="consentProcedureInfoText"></p>
+                  <p class="consent-information-note">Esta información es general. El profesional debe explicarte los riesgos, beneficios y alternativas específicos para tu caso y responder tus preguntas antes de firmar.</p>
+                </section>
+                <label class="consent-check"><input id="consentAccepted" type="checkbox"> Confirmo que el paciente recibió información sobre el procedimiento, riesgos, beneficios y alternativas, y acepta voluntariamente.</label>
+                <label for="signatureCanvas">Firma del paciente</label>
+                <canvas id="signatureCanvas" width="640" height="180" aria-label="Área para dibujar la firma digital"></canvas>
+                <div class="consent-actions"><button class="btn-ghost" id="clearSignature" type="button">Limpiar firma</button><button class="btn-ghost" id="cancelConsent" type="button">Cancelar</button><button class="cta" id="saveConsent" type="button">Guardar consentimiento</button><button class="btn-ghost" id="printConsent" type="button">Imprimir consentimiento</button></div>
+                <p class="consent-note" id="consentNote" role="status">Completa los datos y la firma para guardar el consentimiento.</p>
+                <div class="form-error" id="consentError" role="alert"></div>
+                <div class="list" id="consentHistory"></div>
+              </div>
+            </div>
+          </div>
+          <section class="consent-print-document" id="consentPrintDocument" aria-label="Consentimiento informado para impresión" hidden>
+            <header class="consent-print-header">
+              <div class="consent-print-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.2 4.2c1.6-1 3.3-.6 4.8.1 1.5-.7 3.2-1.1 4.8-.1 2 1.2 2.3 3.9 1.3 6.2-.8 1.8-1.3 3.5-1.7 5.7-.3 1.8-.8 4-2.1 4-.9 0-1.1-1.5-1.4-3-.2-1.1-.5-2.2-.9-2.2s-.7 1.1-.9 2.2c-.3 1.5-.5 3-1.4 3-1.3 0-1.8-2.2-2.1-4-.4-2.2-.9-3.9-1.7-5.7-1-2.3-.7-5 1.3-6.2Z"/><path d="M9 10.5h.1m5.8 0h.1M9.5 13.2c1.4 1.2 3.6 1.2 5 0" style="stroke:currentColor;stroke-width:1.25;stroke-linecap:round"/><path d="M19.2 1.5v3m-1.5-1.5h3" style="stroke:#f2b632;stroke-width:1.5;stroke-linecap:round"/></svg></span><div><strong>Clínica Dental Diente Feliz</strong><small>Documento clínico · Consentimiento informado</small></div></div>
+              <div class="consent-print-date"><span>Fecha de emisión</span><strong id="consentPrintDate"></strong></div>
+            </header>
+            <div class="consent-print-title">
+              <span>Autorización de atención</span>
+              <h1>Consentimiento informado odontológico</h1>
+              <p>Información del procedimiento y autorización voluntaria del paciente.</p>
+            </div>
+            <section class="consent-print-patient" aria-label="Identificación">
+              <div><span>Paciente</span><strong id="consentPrintPatient"></strong></div>
+              <div><span>RUT</span><strong id="consentPrintRut"></strong></div>
+              <div><span>Profesional tratante</span><strong id="consentPrintDoctor"></strong></div>
+            </section>
+            <section class="consent-print-section consent-print-procedure">
+              <h2><span>01</span> Procedimiento e información entregada</h2>
+              <h3 id="consentPrintProcedure"></h3>
+              <p id="consentPrintInformation"></p>
+            </section>
+            <section class="consent-print-section">
+              <h2><span>02</span> Declaración y autorización</h2>
+              <p>Declaro que recibí información comprensible sobre el procedimiento descrito, sus beneficios, riesgos y alternativas. Tuve la oportunidad de hacer preguntas y recibí respuesta a mis consultas. Comprendo que puedo solicitar aclaraciones antes de la atención y otorgo mi autorización de forma libre y voluntaria.</p>
+            </section>
+            <section class="consent-print-privacy">
+              <h2>Protección de datos personales</h2>
+              <p>Los antecedentes de salud contenidos en la ficha clínica son datos personales sensibles. Su tratamiento debe sujetarse a la normativa chilena aplicable, incluida la Ley N.º 19.628 sobre protección de la vida privada y la Ley N.º 21.719, que regula la protección y el tratamiento de los datos personales y crea la Agencia de Protección de Datos Personales. La Ley N.º 21.719 fue publicada el 13 de diciembre de 2024 y su entrada en vigor está prevista para el 1 de diciembre de 2026.</p>
+              <p>Esta referencia informa sobre el marco legal y no reemplaza la entrega de información sobre privacidad ni constituye por sí sola una autorización independiente para tratar datos personales.</p>
+              <div class="consent-print-sources">
+                <span>Fuentes oficiales:</span>
+                <a href="https://www.bcn.cl/leychile/navegar?idNorma=141599">Ley N.º 19.628 · Biblioteca del Congreso Nacional</a>
+                <a href="https://www.bcn.cl/leychile/navegar?idNorma=1209272">Ley N.º 21.719 · Biblioteca del Congreso Nacional</a>
+              </div>
+            </section>
+            <footer class="consent-print-signature">
+              <div class="consent-print-signed">
+                <img id="consentPrintSignature" alt="Firma digital del paciente">
+                <strong id="consentPrintSignatureName"></strong>
+                <span>Firma del paciente</span>
+              </div>
+              <p>La información es general. El profesional debe resolver las dudas y explicar los riesgos, beneficios y alternativas específicos de cada caso antes de realizar el procedimiento.</p>
+            </footer>
+          </section>
+        </div>
+      </section>
+
+      <section class="record-card card" data-section="summary" id="clinical-panel">
+        <div class="header">Resumen médico del paciente</div>
+        <div class="body">
+          <div class="section-toolbar summary-toolbar">
+            <div>
+              <h2 class="record-title">Resumen médico · <span id="clinicalPatientName">Camila Rojas</span></h2>
+              <p class="record-meta" id="clinicalPatientMeta">Datos personales y próxima atención.</p>
+            </div>
+            <div class="field summary-patient-picker"><label for="summaryPatientSelect">Paciente</label><select id="summaryPatientSelect"></select></div>
+          </div>
+          <div class="contact-summary" id="patientContact"></div>
+          <div class="record-actions"><button class="btn-ghost" id="exportPatient" type="button">Exportar ficha</button></div>
+          <div class="list">
+            <div class="list-item"><strong>Profesional:</strong> <span id="clinicalDoctor">Dr. Soto</span></div>
+            <div class="list-item"><strong>Procedimiento:</strong> <span id="clinicalProcedure">Limpieza</span></div>
+            <div class="list-item"><strong>Alergias registradas:</strong> <span id="clinicalAllergy">No registrada</span></div>
+          </div>
+          <h3 class="panel-title history-title">Historial de citas y tratamientos</h3>
+          <div class="pay-table-wrap">
+            <table class="pay-table">
+              <thead><tr><th>Fecha</th><th>Hora</th><th>Profesional</th><th>Procedimiento</th><th>Sucursal / Box</th><th>Estado</th></tr></thead>
+              <tbody id="patientHistoryRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="record-card card" data-section="payments" id="payments-panel" aria-label="Visualizador de pagos">
+        <div class="header">Visualizador de pagos</div>
+        <div class="body">
+          <h2 class="record-title">Pagos · <span id="payPatientName">Camila Rojas</span></h2>
+          <p class="record-meta" id="payMeta">Tratamiento y convenio.</p>
+
+          <div class="pay-summary">
+            <div class="pay-stat"><span class="pay-label">Total del tratamiento</span><strong id="payTotal">$0</strong></div>
+            <div class="pay-stat"><span class="pay-label" id="payDiscountLabel">Convenio</span><strong id="payDiscount">$0</strong></div>
+            <div class="pay-stat"><span class="pay-label">Abonado</span><strong id="payPaid">$0</strong></div>
+            <div class="pay-stat pay-stat-balance"><span class="pay-label">Saldo pendiente</span><strong id="payBalance">$0</strong></div>
+          </div>
+
+          <div class="pay-progress-wrap">
+            <div class="pay-progress-head"><span id="payStatusChip" class="chip">Estado</span><span id="payProgressText">0 % pagado</span></div>
+            <div class="pay-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="payProgress">
+              <div class="pay-progress-fill" id="payProgressFill"></div>
+            </div>
+          </div>
+
+          <h3 class="panel-title">Historial de abonos</h3>
+          <div class="pay-table-wrap">
+            <table class="pay-table">
+              <thead><tr><th>Fecha</th><th>Concepto</th><th>Medio de pago</th><th class="num">Monto</th></tr></thead>
+              <tbody id="payRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section class="record-card card" data-section="payments" aria-label="Arancel de tratamientos">
+        <div class="header">Arancel de tratamientos</div>
+        <div class="body">
+          <div class="pay-table-wrap">
+            <table class="pay-table">
+              <thead><tr><th>Tratamiento</th><th class="num">Valor</th></tr></thead>
+              <tbody id="priceRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="record-card card" data-section="home">
+        <div class="header">Inicio · Clínica Diente Feliz</div>
+        <div class="body">
+          <h2 class="record-title">Buenos días, <span id="homeUser">Usuario</span></h2>
+          <p class="record-meta">Resumen de la clínica y accesos rápidos para el equipo.</p>
+          <div class="metric-grid">
+            <div class="metric-card"><span>Citas de hoy</span><strong id="homeAppointments">0</strong><small>Agenda del día</small></div>
+            <div class="metric-card"><span>Pacientes registrados</span><strong id="homePatients">0</strong><small>Fichas clínicas</small></div>
+          </div>
+          <div class="quick-actions"><button class="cta" type="button" data-open-appointment>+ Agendar una cita</button><button class="btn-ghost" type="button" data-go="patients">Buscar paciente</button><button class="btn-ghost" type="button" data-go="reports">Ver reportes</button></div>
+          <h3 class="panel-title">Atenciones de hoy · <span id="homeDate"></span></h3>
+          <div class="pay-table-wrap"><table class="pay-table"><thead><tr><th>Hora</th><th>Paciente</th><th>Profesional</th><th>Procedimiento</th></tr></thead><tbody id="homeUpcomingRows"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="record-card card" data-section="dashboard">
+        <div class="header">Panel de gestión · Indicadores</div>
+        <div class="body">
+          <div class="dashboard-heading">
+            <div>
+              <h2 class="record-title">Resumen de actividad</h2>
+              <p class="record-meta">Indicadores calculados desde las fichas, la agenda y los registros disponibles.</p>
+            </div>
+            <span class="dashboard-date" id="dashboardDate"></span>
+          </div>
+          <div class="metric-grid dashboard-metrics">
+            <div class="metric-card"><span>Citas de hoy</span><strong id="dashboardTodayAppointments">0</strong><small id="dashboardTodayCaption">En agenda</small></div>
+            <div class="metric-card"><span>Pacientes registrados</span><strong id="dashboardPatients">0</strong><small>Fichas disponibles</small></div>
+            <div class="metric-card"><span>Atenciones realizadas</span><strong id="dashboardCompletedVisits">0</strong><small>En el historial clínico</small></div>
+            <div class="metric-card"><span>Abonos registrados</span><strong id="dashboardCollected">$0</strong><small id="dashboardPaymentCount">0 movimientos</small></div>
+          </div>
+          <div class="dashboard-content-grid">
+            <section class="dashboard-panel" aria-labelledby="dashboardWeekTitle">
+              <div class="dashboard-panel-heading">
+                <div><h3 id="dashboardWeekTitle">Agenda de los próximos 7 días</h3><p>Distribución de citas registradas por día.</p></div>
+                <span class="dashboard-legend"><i></i> Citas</span>
+              </div>
+              <div class="dashboard-week-chart" id="dashboardWeekChart" role="img" aria-label="Citas registradas por día durante los próximos siete días"></div>
+            </section>
+            <section class="dashboard-panel dashboard-procedures" aria-labelledby="dashboardProceduresTitle">
+              <div class="dashboard-panel-heading">
+                <div><h3 id="dashboardProceduresTitle">Procedimientos frecuentes</h3><p>Según agenda e historial registrado.</p></div>
+              </div>
+              <div class="dashboard-procedure-list" id="dashboardProcedureList"></div>
+            </section>
+          </div>
+          <section class="dashboard-panel dashboard-appointments" aria-labelledby="dashboardUpcomingTitle">
+            <div class="dashboard-panel-heading">
+              <div><h3 id="dashboardUpcomingTitle">Próximas atenciones</h3><p id="dashboardUpcomingCaption">Agenda de los próximos días.</p></div>
+              <button class="btn-ghost" type="button" data-go="agenda">Abrir agenda</button>
+            </div>
+            <div class="pay-table-wrap">
+              <table class="pay-table">
+                <thead><tr><th>Fecha y hora</th><th>Paciente</th><th>Profesional</th><th>Procedimiento</th></tr></thead>
+                <tbody id="dashboardUpcomingRows"></tbody>
+              </table>
+            </div>
+          </section>
+          <p class="dashboard-disclaimer">Los importes y recuentos reflejan únicamente los datos registrados en esta aplicación.</p>
+        </div>
+      </section>
+
+      <section class="record-card card" data-section="reports">
+        <div class="header">Reportes</div>
+        <div class="body">
+          <div class="section-toolbar"><div><h2 class="record-title">Reportes de pacientes y atenciones</h2><p class="record-meta">Consulta el historial de citas y exporta fichas individuales o el listado completo.</p></div><button class="cta" id="exportReport" type="button">Exportar fichas Excel</button></div>
+          <div class="search-row"><div class="search-box"><svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input id="reportRut" type="text" placeholder="Filtrar por RUT" aria-label="Filtrar reporte por RUT" /></div><span class="result-count" id="reportCount"></span></div>
+          <div class="pay-table-wrap"><table class="pay-table"><thead><tr><th>Paciente</th><th>RUT</th><th>Contacto</th><th>Citas</th><th>Último tratamiento</th><th></th></tr></thead><tbody id="reportRows"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="record-card card" data-section="users">
+        <div class="header">Usuarios</div>
+        <div class="body">
+          <div class="section-toolbar">
+            <div><h2 class="record-title">Usuarios del sistema</h2><p class="record-meta">Solo administración puede crear cuentas de acceso.</p></div>
+            <button class="cta" id="newUserBtn" type="button">+ Nuevo usuario</button>
+          </div>
+          <div class="pay-table-wrap">
+            <table class="pay-table">
+              <thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th></tr></thead>
+              <tbody id="userRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="record-card card" data-section="doctors"><div class="header">Doctores y horarios</div><div class="body"><h2 class="record-title">Profesionales</h2><p class="record-meta">Especialidad, sucursal asignada y disponibilidad según horario de atención de cada sucursal.</p><div class="pay-table-wrap"><table class="pay-table"><thead><tr><th>Profesional</th><th>Especialidad</th><th>Sucursal</th><th>Horario</th></tr></thead><tbody id="doctorRows"></tbody></table></div></div></section>
+
+      <section class="record-card card" data-section="branches">
+        <div class="header">Sucursales</div>
+        <div class="body">
+          <div class="section-toolbar">
+            <div><h2 class="record-title">Sucursales de atención</h2><p class="record-meta">Solo administración puede crear sucursales.</p></div>
+            <button class="cta" id="newBranchBtn" type="button">+ Nueva sucursal</button>
+          </div>
+          <div class="management-grid" id="branchCards"></div>
+        </div>
+      </section>
+
+      <section class="record-card card" data-section="boxes"><div class="header">Box</div><div class="body"><h2 class="record-title">Boxes disponibles</h2><p class="record-meta">Cada box es un espacio físico de atención independiente. La sucursal indica dónde está ubicado; el equipamiento y la disponibilidad corresponden a ese box.</p><div class="pay-table-wrap"><table class="pay-table"><thead><tr><th>Box</th><th>Sucursal</th><th>Equipamiento</th><th>Estado</th><th></th></tr></thead><tbody id="boxRows"></tbody></table></div></div></section>
+
+      <section class="record-card card" data-section="agreements"><div class="header">Convenios</div><div class="body"><h2 class="record-title">Convenios vigentes</h2><div class="pay-table-wrap"><table class="pay-table"><thead><tr><th>Convenio</th><th>Descuento</th><th>Vigencia</th><th>Estado</th></tr></thead><tbody><tr><td>Convenio Fonasa</td><td>20%</td><td>Indefinida</td><td><span class="status-pill">Vigente</span></td></tr><tr><td>Convenio institucional</td><td>15%</td><td>31 dic 2026</td><td><span class="status-pill">Vigente</span></td></tr></tbody></table></div></div></section>
+
+      <section class="record-card card" data-section="fees"><div class="header">Aranceles</div><div class="body"><h2 class="record-title">Arancel de tratamientos</h2><p class="record-meta">Valores referenciales en pesos chilenos.</p><div class="pay-table-wrap"><table class="pay-table"><thead><tr><th>Tratamiento</th><th class="num">Valor</th></tr></thead><tbody id="feeRows"></tbody></table></div></div></section>
+
+      <section class="record-card card" data-section="audit"><div class="header">Auditoría</div><div class="body"><h2 class="record-title">Registro de actividad</h2><p class="record-meta">Actividad reciente del sistema de demostración.</p><div class="pay-table-wrap"><table class="pay-table"><thead><tr><th>Fecha y hora</th><th>Usuario</th><th>Acción</th><th>Detalle</th></tr></thead><tbody><tr><td>Hoy · 10:42</td><td>Recepción</td><td>Agenda</td><td>Consulta de agenda diaria</td></tr><tr><td>Hoy · 10:18</td><td>Administración</td><td>Pagos</td><td>Revisión de abonos registrados</td></tr><tr><td>Ayer · 16:05</td><td>Recepción</td><td>Pacientes</td><td>Consulta de ficha clínica</td></tr></tbody></table></div></div></section>
+      <section class="record-card card" data-section="inventory">
+        <div class="header">Inventario de insumos clínicos</div>
+        <div class="body"><h2 class="record-title">Control de existencias</h2><p class="record-meta">Registra el consumo por atención y revisa alertas de stock mínimo. Datos de demostración guardados en este navegador.</p>
+          <div class="pay-table-wrap"><table class="pay-table"><thead><tr><th>Insumo</th><th>Unidad</th><th>Stock actual</th><th>Stock mínimo</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="inventoryRows"></tbody></table></div>
+          <h3 class="panel-title">Movimientos recientes</h3><div class="pay-table-wrap"><table class="pay-table"><thead><tr><th>Fecha</th><th>Movimiento</th><th>Insumo</th><th>Cantidad</th><th>Stock resultante</th></tr></thead><tbody id="inventoryHistory"></tbody></table></div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="side-panel">
+      <div class="side-title">Detalle de la cita</div>
+      <div class="doctor-card">
+        <div class="eyebrow">Profesional</div>
+        <div class="name" id="detailDoctor">Dr. Soto</div>
+        <div class="patient-line"><span class="eyebrow inline">Paciente</span> <span id="detailPatient">Matías González</span></div>
+      </div>
+
+      <div class="mini-block">
+        <label>Box</label>
+        <div class="value"><span id="detailBox">Box 2</span></div>
+      </div>
+
+      <div class="mini-block">
+        <label>Duración</label>
+        <div class="value"><span id="detailDuration">30 minutos</span></div>
+        <p class="detail-note" id="detailDurationReason">—</p>
+      </div>
+
+      <div class="mini-block">
+        <label>Valor del tratamiento</label>
+        <div class="value"><span id="detailPrice">—</span></div>
+      </div>
+
+      <div class="mini-block">
+        <label>Horario</label>
+        <div class="value">
+          <span id="detailSchedule">10:30 – 11:00</span>
+          <span class="chip green" id="detailStatus">Sin cruces</span>
+        </div>
+      </div>
+
+      <div class="button-row">
+        <button class="btn-ghost" id="sideRecord" type="button">Ver ficha</button>
+        <button class="cta" id="sidePay" type="button">Ver pagos</button>
+      </div>
+      <div class="button-row appointment-actions">
+        <button class="btn-ghost" id="editAppointment" type="button">Modificar cita</button>
+        <button class="btn-ghost danger-button" id="deleteAppointment" type="button">Eliminar cita</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="modal-backdrop" id="apptModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="apptTitle">
+      <div class="modal-head"><h2 id="apptTitle">Nueva cita</h2><button class="icon-btn" type="button" data-cancel-form="apptForm" aria-label="Cancelar formulario">×</button></div>
+      <form id="apptForm" novalidate>
+        <div class="form-grid">
+          <div class="field full"><label for="apptRut">Paciente (RUT)</label>
+            <input id="apptRut" type="text" placeholder="Ej. 12.345.678-5" autocomplete="off" />
+            <div class="hint" id="apptHint">Ingresa el RUT para buscar al paciente.</div></div>
+          <div class="field"><label for="apptFirstName">Nombre</label><input id="apptFirstName" type="text" placeholder="Nombre del paciente" /></div>
+          <div class="field"><label for="apptLastName">Apellido</label><input id="apptLastName" type="text" placeholder="Apellido del paciente" /></div>
+          <div class="field"><label for="apptPhone">Teléfono</label><input id="apptPhone" type="tel" placeholder="+56 9 1234 5678" /></div>
+          <div class="field"><label for="apptEmail">Correo electrónico</label><input id="apptEmail" type="email" placeholder="paciente@correo.cl" /></div>
+          <div class="field"><label for="apptBranch">Sucursal</label><select id="apptBranch"></select></div>
+          <div class="field"><label for="apptDoctor">Profesional</label><select id="apptDoctor"></select></div>
+          <div class="field"><label for="apptBox">Box</label><select id="apptBox"></select></div>
+          <div class="field"><label for="apptDate">Fecha</label><input id="apptDate" type="date" required /></div>
+          <div class="field"><label for="apptTime">Hora</label><select id="apptTime"></select></div>
+          <div class="field"><label for="apptProc">Procedimiento</label><select id="apptProc"></select></div>
+          <div class="field"><label for="apptDur">Duración</label><select id="apptDur"></select></div>
+          <div class="field full"><div class="cost-box" id="apptCost" aria-live="polite"></div></div>
+        </div>
+        <div class="form-error" id="apptError" role="alert"></div>
+        <div class="modal-foot"><button class="btn-ghost" type="button" data-cancel-form="apptForm">Cancelar</button><button class="cta" id="apptSubmit" type="submit">Agendar cita</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="equipmentModal" hidden>
+    <div class="modal equipment-modal" role="dialog" aria-modal="true" aria-labelledby="equipmentTitle">
+      <div class="modal-head"><h2 id="equipmentTitle">Equipo del box</h2><button class="icon-btn" type="button" data-equipment-close aria-label="Cerrar">×</button></div>
+      <p class="record-meta" id="equipmentBranch"></p>
+      <ul class="equipment-list" id="equipmentList"></ul>
+      <div class="modal-foot"><button class="btn-ghost" type="button" data-equipment-close>Cerrar</button></div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="patientModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="patientModalTitle">
+      <div class="modal-head"><h2 id="patientModalTitle">Modificar ficha del paciente</h2><button class="icon-btn" type="button" data-cancel-form="patientForm" aria-label="Cancelar formulario">×</button></div>
+      <form id="patientForm" novalidate><div class="form-grid">
+        <div class="field full"><label for="patientRut">RUT</label><input id="patientRut" required><div class="hint" id="patientRutHint"></div></div>
+        <div class="field"><label for="patientPhone">Teléfono</label><input id="patientPhone" type="tel" required placeholder="+56 9 1234 5678"></div>
+        <div class="field"><label for="patientEmail">Correo</label><input id="patientEmail" type="email" placeholder="paciente@correo.cl"></div>
+        <div class="field"><label for="patientAllergy">Alergias</label><input id="patientAllergy" required placeholder="Ej. Ninguna conocida"></div>
+        <div class="field"><label for="patientBruxism">Bruxismo o hábitos</label><input id="patientBruxism" placeholder="Ej. No presenta o No registrado"></div>
+        <div class="field full"><label for="patientMedications">Medicamentos</label><input id="patientMedications" placeholder="Ej. Ninguno o nombre y dosis"></div>
+        <div class="field full"><label for="patientIllnesses">Enfermedades relevantes</label><input id="patientIllnesses" placeholder="Ej. Ninguna conocida"></div>
+        <div class="field full"><label for="patientCleaning">Última limpieza profesional</label><input id="patientCleaning" placeholder="Ej. Hace 6 meses o No registrada"></div>
+        <div class="field"><label for="patientDoctor">Profesional</label><select id="patientDoctor" required></select></div>
+      </div><div class="form-error" id="patientError" role="alert"></div><div class="modal-foot"><button class="btn-ghost" type="button" data-cancel-form="patientForm">Cancelar</button><button class="cta" type="submit">Guardar ficha</button></div></form>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="branchModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="branchModalTitle">
+      <div class="modal-head">
+        <h2 id="branchModalTitle">Agregar sucursal</h2>
+        <button class="icon-btn" type="button" data-cancel-form="branchForm" aria-label="Cancelar formulario">×</button>
+      </div>
+      <form id="branchForm" novalidate>
+        <div class="form-grid">
+          <div class="field full"><label for="newBranchName">Nombre de la sucursal</label><input id="newBranchName" name="name" type="text" maxlength="255" required placeholder="Ej. MI DIENTE FELIZ - Norte" /></div>
+          <div class="field full"><label for="newBranchAddress">Dirección</label><input id="newBranchAddress" name="address" type="text" maxlength="255" required placeholder="Ej. Avenida Principal 123" /></div>
+          <div class="field full"><label for="newBranchPhone">Teléfono</label><input id="newBranchPhone" name="phone" type="tel" maxlength="30" required placeholder="Ej. 9 1234 5678" /></div>
+        </div>
+        <div class="form-error" id="branchError" role="alert"></div>
+        <div class="modal-foot">
+          <button class="btn-ghost" type="button" data-cancel-form="branchForm">Cancelar</button>
+          <button class="cta" id="saveBranchButton" type="submit">Crear sucursal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="userModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="userModalTitle">
+      <div class="modal-head">
+        <h2 id="userModalTitle">Agregar usuario</h2>
+        <button class="icon-btn" type="button" data-cancel-form="userForm" aria-label="Cancelar formulario">×</button>
+      </div>
+      <form id="userForm" novalidate>
+        <div class="form-grid">
+          <div class="field full"><label for="newUserName">Nombre completo</label><input id="newUserName" name="name" type="text" maxlength="255" required /></div>
+          <div class="field full"><label for="newUserEmail">Correo electrónico</label><input id="newUserEmail" name="email" type="email" maxlength="255" autocomplete="off" required /></div>
+          <div class="field"><label for="newUserRole">Rol</label><select id="newUserRole" name="role" required><option value="reception">Recepcionista</option><option value="professional">Profesional</option><option value="admin">Administrador</option></select></div>
+          <div class="field"><label for="newUserPassword">Contraseña (mínimo 8 caracteres)</label><input id="newUserPassword" name="password" type="password" minlength="8" autocomplete="new-password" required /></div>
+          <div class="field full"><label for="newUserPasswordConfirmation">Confirmar contraseña</label><input id="newUserPasswordConfirmation" name="password_confirmation" type="password" minlength="8" autocomplete="new-password" required /></div>
+        </div>
+        <div class="form-error" id="userError" role="alert"></div>
+        <div class="modal-foot">
+          <button class="btn-ghost" type="button" data-cancel-form="userForm">Cancelar</button>
+          <button class="cta" id="saveUserButton" type="submit">Crear usuario</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="modal-backdrop confirmation-backdrop" id="confirmationModal" hidden>
+    <div class="confirmation-dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirmationTitle" aria-describedby="confirmationMessage">
+      <div class="confirmation-icon" aria-hidden="true">!</div>
+      <h2 id="confirmationTitle">Confirmar acción</h2>
+      <p id="confirmationMessage"></p>
+      <div class="confirmation-actions">
+        <button class="btn-ghost" id="cancelConfirmation" type="button">Cancelar</button>
+        <button class="confirmation-submit danger" id="confirmAction" type="button">Eliminar</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
